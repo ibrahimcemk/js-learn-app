@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BGC Changer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+      }
+      button {
+        width: 100%;
+        margin: 0 2px;
+        border: none;
+        height: 30px;
+        font-size: 16px;
+      }
+
+      button:focus {
+        transform: scale(0.97);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="btn-kirmizi">Kırmızı</button>
+      <button id="btn-mavi">Mavi</button>
+      <button id="btn-siyah">Siyah</button>
+    </div>
+
+    <script>
+      let buttonkirmizi = document.getElementById("btn-kirmizi");
+      let buttonmavi = document.getElementById("btn-mavi");
+      let buttonsiyah = document.getElementById("btn-siyah");
+
+      buttonkirmizi.addEventListener("click", () => {
+        document.body.style.background = "red";
+        localStorage.setItem("secilenrenk", "red");
+      });
+
+      buttonmavi.addEventListener("click", () => {
+        document.body.style.background = "blue";
+        localStorage.setItem("secilenrenk", "blue");
+      });
+      buttonsiyah.addEventListener("click", () => {
+        document.body.style.background = "black";
+        localStorage.setItem("secilenrenk", "black");
+      });
+
+    //   dip not: Seçilen kısımı tarayıcının hafızsında tutmak için  localStorage.setItem("secilenrenk", "siyah"); kodunu yazdık.
+    // sayfada öğeyi incele yaptığımızda aplikasyonun içinde localstorage'e girdiğimizde  localStorage.setItem("secilenrenk", "girilen renk"); çıktısını verir.
+
+    function storageBacground(){
+     if(localStorage.getItem("secilenrenk")!=""){
+        // "!" değil ise negatif koşuldur
+        document.body.style.background =localStorage.getItem("secilenrenk");
+     }else{
+        return true;
+     }
+    }
+
+    storageBacground();
+    </script>
+  </body>
+</html>
