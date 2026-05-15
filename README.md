@@ -10,4 +10,6 @@ https://ibrahimcemk.github.io/js-learn-app/2-saya%C3%A7-yapimi/
 
 3.Proje
 
-https://ibrahimcemk.github.io/js-learn-app/3-secilen-renge-gore-gorsel-degistirme/
+https://ibrahimcemk.github.io/js-learn-app/2-sayac-yapimi/
+
+4.Proje
